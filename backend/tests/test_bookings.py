@@ -499,7 +499,7 @@ class TestBookingCancellation:
             name=event["name"],
             venue=event["venue"],
             category=event["category"],
-            date_time=_iso_offset(hours=-2),
+            date_time=_iso_offset(days=0, hours=-2),
             ticket_price=event["ticket_price"],
             seats_available=8,
         )
