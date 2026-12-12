@@ -1,21 +1,10 @@
 import { useEffect, useState } from "react";
+import AdminPanel from "./components/AdminPanel";
 import AuthPage from "./components/AuthPage";
 import EventsDashboard from "./components/EventsDashboard";
 import MyBookings from "./components/MyBookings";
 import Navbar from "./components/Navbar";
 import { AuthProvider, useAuth } from "./context/AuthContext";
-
-function PlaceholderSection({ title, description, badge }) {
-  return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8">
-      <span className="inline-block rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
-        {badge}
-      </span>
-      <h2 className="mt-4 text-2xl font-bold text-white">{title}</h2>
-      <p className="mt-2 max-w-2xl text-sm text-slate-400">{description}</p>
-    </section>
-  );
-}
 
 function AppContent() {
   const { isAuthenticated, isAdmin, loading } = useAuth();
@@ -48,13 +37,7 @@ function AppContent() {
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {activeView === "events" && <EventsDashboard />}
         {activeView === "bookings" && <MyBookings />}
-        {activeView === "admin" && isAdmin && (
-          <PlaceholderSection
-            badge="Coming in Turn 9"
-            title="Admin Panel"
-            description="Create, edit, and delete events, or add extra seat capacity directly to live events."
-          />
-        )}
+        {activeView === "admin" && isAdmin && <AdminPanel />}
       </main>
     </div>
   );
