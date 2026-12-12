@@ -103,3 +103,16 @@ Every backend module was built strictly Red-before-Green with isolated per-test 
 4. **Frontend Integration**: Built on top of the verified API contract with React Context auth, live seat updates, and role-gated Admin controls.
 
 AI assistance was used interactively across design, test authoring, and implementation reviews while maintaining human-verified commits at every Red and Green milestone.
+
+## My AI Usage
+
+### AI Tools Used
+- **Google Gemini:** Used as an interactive pair-programming collaborator for architecture planning, TDD test authoring, implementation, and debugging.
+
+### How AI Was Applied
+- **Architecture & Scaffolding:** Structured the layered FastAPI backend (`routers` -> `services` -> `models`) and React + Vite + Tailwind CSS frontend.
+- **Test-Driven Development (Red-Green-Refactor):** Wrote failing `pytest` suites for Auth, Events, and Bookings first (Red commits), then implemented the service and router layers to pass all 52 tests (Green commits).
+- **Frontend & Verification:** Built the Events Dashboard, multi-filter search, My Bookings cancellation flow, and Admin Panel, and verified edge cases end-to-end.
+
+### Reflection on Impact
+AI accelerated boilerplate generation and helped identify edge cases early in the Red phase (such as fractional ticket quantities, double-cancellation prevention, and UTC datetime handling). Maintaining strict human verification—running `pytest` before and after every milestone, reviewing every diff, and smoke-testing both User and Admin flows—ensured every requirement was met cleanly.
