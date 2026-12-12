@@ -47,3 +47,54 @@ def client(db_session: Session) -> Generator[TestClient, None, None]:
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+def _register_and_get_headers(
+    client: TestClient,
+    email: str,
+    password: str,
+    full_name: str,
+    role: str,
+) -> dict[str, str]:
+    reg_res = client.post(
+        "/api/auth/register",
+        json={
+            "email": email,
+            "password": password,
+            "full_name": full_name,
+            "role": role,
+        },
+    )
+    assert reg_res.status_code == 201
+
+    login_res = client.post(
+        "/api/auth/login",
+        json={"email": email, "password": password},
+    )
+    assert login_res.status_code == 200
+    token = login_res.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture(scope="function")
+def admin_headers(client: TestClient) -> dict[str, str]:
+    """Authorization headers for a freshly registered admin user."""
+    return _register_and_get_headers(
+        client,
+        email="events-admin@example.com",
+        password="AdminPassword123!",
+        full_name="Events Admin",
+        role="admin",
+    )
+
+
+@pytest.fixture(scope="function")
+def user_headers(client: TestClient) -> dict[str, str]:
+    """Authorization headers for a freshly registered regular user."""
+    return _register_and_get_headers(
+        client,
+        email="events-user@example.com",
+        password="UserPassword123!",
+        full_name="Events User",
+        role="user",
+    )
