@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import AuthPage from "./components/AuthPage";
+import EventsDashboard from "./components/EventsDashboard";
+import MyBookings from "./components/MyBookings";
 import Navbar from "./components/Navbar";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
@@ -44,20 +46,8 @@ function AppContent() {
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <Navbar activeView={activeView} onSelectView={setActiveView} />
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {activeView === "events" && (
-          <PlaceholderSection
-            badge="Coming in Turn 8"
-            title="Events Dashboard"
-            description="Browse upcoming events, filter by name, venue, category, date range, or price, and book tickets in real time."
-          />
-        )}
-        {activeView === "bookings" && (
-          <PlaceholderSection
-            badge="Coming in Turn 8"
-            title="My Bookings"
-            description="Review your confirmed and cancelled ticket reservations, total price snapshots, and cancel upcoming bookings."
-          />
-        )}
+        {activeView === "events" && <EventsDashboard />}
+        {activeView === "bookings" && <MyBookings />}
         {activeView === "admin" && isAdmin && (
           <PlaceholderSection
             badge="Coming in Turn 9"
